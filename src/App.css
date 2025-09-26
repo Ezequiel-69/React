@@ -1,0 +1,54 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 0;
+  background-color: aqua;
+
+  display: flex;
+}
+
+.navbar li {
+  list-style-type: none;
+  margin: 0 10px 0 10px;
+}
+
+.wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh; /* Asegura que ocupe toda la altura de la página */
+  width: 50px; /* El área donde se va a activar la burbuja */
+  cursor: pointer;
+}
+
+.bubble {
+  position: fixed;
+  top: 50%; /* Centrada verticalmente */
+  left: -50px; /* Inicialmente fuera de la pantalla */
+  transform: translateY(-50%); /* Ajusta la posición para que esté centrada */
+  width: 40px;
+  height: 40px;
+  background-color: #3498db;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: left 0.3s ease; /* Animación suave para el movimiento de la burbuja */
+  font-size: 20px;
+  z-index: 1000; /* Para que la burbuja esté encima del navbar */
+}
+
+.wrapper:hover .bubble {
+  left: 10px; /* La burbuja se mueve hacia la izquierda */
+}
