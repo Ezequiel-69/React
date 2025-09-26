@@ -5,14 +5,22 @@
   text-align: center;
 }
 
+body {
+  background-image: url(assets/thumb-1920-1290979.png);
+  background-size: cover;
+  background-position: center;
+}
+
+/*Seccion de navbar horizontal*/
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   padding: 10px 0;
-  background-color: aqua;
-
+  font-weight: bold;
+  background-color: rgb(47, 41, 41);
+  
   display: flex;
 }
 
@@ -21,6 +29,27 @@
   margin: 0 10px 0 10px;
 }
 
+.navbar a {
+  font-weight: bold;
+  background: linear-gradient(
+    90deg,
+    #FFD700,
+    #B8860B,
+    #FFD700,
+    #FFF8DC,
+    #FFD700
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  animation: shine 3s linear infinite;
+}
+
+@keyframes shine {
+  0% { background-position: 0% center; }
+  100% { background-position: -400% center; }
+}
+
+/*Seccion navbar vertical mas burbuga interactuable*/
 .wrapper {
   position: fixed;
   top: 0;
