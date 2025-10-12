@@ -1,0 +1,79 @@
+:root {
+  --navbar-height: 60px;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(
+    rgba(0,0,0,0.7),
+    rgba(0,0,0,0.5)), 
+    url('../assets/thumb-1920-1290979.png');
+    
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+}
+
+/*Seccion de navbar horizontal*/
+.navbar {
+  position: fixed;
+  height: var(--navbar-height);
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+}
+
+
+.posicion-text {
+  margin-top: var(--navbar-height) ;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  
+  padding-left: 10vw;       
+  padding-right: 10vw;
+  max-width: 800px;
+
+  height: calc(100vh - var(--navbar-height));
+  
+}
+
+
+
+
+
+
+
+
+
+
+
+/*Seccion navbar (falta) vertical mas burbuga interactuable*/
+.wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh; 
+  width: 20px; 
+  cursor: pointer;
+  
+}
+
+.bubble {
+  position: fixed;
+  top: 50%; 
+  left: -50px; 
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: left 0.3s ease;
+}
+
+.wrapper:hover .bubble {
+  left: 10px;
+}

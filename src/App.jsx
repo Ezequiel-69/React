@@ -1,23 +1,72 @@
-import './App.css'
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom"
+import NavbarPartida from './components/NavbarPartida'
+import NavbarPrincipal from './components/NavbarPrincipal'
+import NavbarUsuario from './components/NavbarUsuario'
+
+import Home from './pages/Home'
+import Login from './pages/Login'
+import Register from './pages/Register'
+import Dashboard from './pages/Dashboard'
+import Partida from './pages/Partida'
+
 
 function App() {
 
   return (
     <>
-      <nav className='navbar'>
+      <Router>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <NavbarPrincipal />
+                <Home />
+              </>
+            }
+          />
 
-        <li><a href="·">Inicio</a></li>
-        <li><a href="·">opcion 1</a></li>
-        <li><a href="·">opcion 2</a></li>
+          <Route
+            path="/login"
+            element={
+              <>
+                <Login />
+              </>
+            }
+          />
 
-      </nav>
+          <Route
+            path="/register"
+            element={
+              <>
+                <Register />
+              </>
+            }
+          />
 
-      <div className='wrapper'>
-        <div className="bubble">
-          <span className="arrow">←</span>
-        </div>
-      </div>
-      
+          <Route
+            path="/dashboard"
+            element={
+              <>
+                <NavbarUsuario />
+                <Dashboard />
+              </>
+            }
+          />
+
+          <Route
+            path="/partida"
+            element={
+              <>
+                <NavbarPartida />
+                <Partida />
+              </>
+            }
+          />
+
+        </Routes>
+      </Router>
+
     </>
   )
 }
