@@ -1,45 +1,60 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
-  const [usuario, setUsuario] = useState('');
-  const [contrasena, setContrasena] = useState('');
-  const navigate = useNavigate();
 
-  const handleLogin = (e) => {
+  const [formData, setFormData] = useState({
+    email: "",
+    password: ""
+  });
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  }
+
+  //Se puede cambiar esta parte simulada por un llammado real al backend con una API
+
+  const handleSubmit = (e) => {
     e.preventDefault();
-
-    // Simulamos login correcto
-    if (usuario === 'admin' && contrasena === '123') {
-      navigate('/dashboard'); // redirige al panel logeado
-    } else {
-      alert('Credenciales incorrectas');
-    }
-  };
+    console.log("Datos del login: ", formData);
+    alert("Inicio de secion simulado");
+  }
 
   return (
-    <div className="container mt-5 text-center">
-      <h2>Iniciar sesión</h2>
-      <form onSubmit={handleLogin}>
-        <input
-          type="text"
-          placeholder="Usuario"
-          className="form-control mb-3"
-          value={usuario}
-          onChange={(e) => setUsuario(e.target.value)}
-        />
-        <input
-          type="password"
-          placeholder="Contraseña"
-          className="form-control mb-3"
-          value={contrasena}
-          onChange={(e) => setContrasena(e.target.value)}
-        />
-        <button type="submit" className="btn btn-primary">Entrar</button>
+    <div className="container mt-5" style={{ maxWidth: "400px" }}>
+      <h2 className="text-center mb-4">Iniciar Sesión</h2>
+      <form onSubmit={handleSubmit}>
+        <div className="mb-3">
+          <label className="form-label">Correo electrónico</label>
+          <input
+            type="email"
+            name="email"
+            className="form-control"
+            placeholder="Ingresa tu correo"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div className="mb-3">
+          <label className="form-label">Contraseña</label>
+          <input
+            type="password"
+            name="password"
+            className="form-control"
+            placeholder="Ingresa tu contraseña"
+            value={formData.password}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <button className="btn btn-primary w-100" type="submit">
+          Entrar
+        </button>
       </form>
     </div>
   );
 };
 
 export default Login;
-

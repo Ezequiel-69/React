@@ -1,4 +1,4 @@
-import '../styles/App.css'
+import '../styles/Noseaun.css'
 import { Link } from 'react-router-dom';
 
 const Home = () => {
@@ -15,13 +15,8 @@ const Home = () => {
                 </h3>
 
                 <div>
-                    <Link to="/login" className='btn btn-primary m-2'>
-                        <button>Login</button>
-                    </Link>
-                    
-                    <Link to="/register" className='btn btn-secondary m-2'>
-                        <button>Register</button>
-                    </Link>
+                    <Link to="/login" className='btn btn-primary m-2'>Login </Link>
+                    <Link to="/register" className='btn btn-secondary m-2'>Register </Link>
                 </div>
 
             </div>
